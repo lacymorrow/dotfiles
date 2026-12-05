@@ -17,6 +17,12 @@ fi
 
 # Source shared dotfiles (all optional — missing files silently skipped)
 for file in ~/.path ~/.exports ~/.aliases ~/.docker_aliases ~/.functions ~/.secrets ~/.extra; do
+    # .docker_aliases uses `function name-with-dash {`, which is a parse error (fatal,
+    # rc=2) under POSIX sh. Paperclip's ssh runs source the login profiles under sh,
+    # so every run on this host died here (LAC-5396). Aliases only matter interactively.
+    case "$file" in
+        */.docker_aliases) case "$-" in *i*) ;; *) continue ;; esac ;;
+    esac
     [ -r "$file" ] && [ -f "$file" ] && [ -s "$file" ] && . "$file"
 done
 unset file

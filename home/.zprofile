@@ -3,6 +3,10 @@
 # Shared login setup (PATH, tools, dotfiles)
 [ -f "$HOME/.shell_common" ] && . "$HOME/.shell_common"
 
+# Everything below is zsh-only (completions, plugins). Paperclip's ssh runs source this
+# file under POSIX sh to get PATH; a zsh-only line there is a fatal parse error (LAC-5396).
+[ -n "$ZSH_VERSION" ] || return 0
+
 # Backwards compat for bash completions in zsh
 autoload -U +X bashcompinit && bashcompinit
 
