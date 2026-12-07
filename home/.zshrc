@@ -17,6 +17,12 @@ else
   compinit -C -u
 fi
 
+# Must run after compinit -u: bashcompinit runs a prompting compinit if compdef
+# is missing, and _bun/nvm call compdef. Loaded earlier, they prompted at login.
+autoload -U +X bashcompinit && bashcompinit
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+[ -n "$NVM_DIR" ] && [ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
+
 # Shell behavior
 setopt AUTO_CD              # Change to directory just by typing directory name
 setopt GLOB_STAR_SHORT      # Enable ** for recursive globbing

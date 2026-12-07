@@ -7,9 +7,6 @@
 # file under POSIX sh to get PATH; a zsh-only line there is a fatal parse error (LAC-5396).
 [ -n "$ZSH_VERSION" ] || return 0
 
-# Backwards compat for bash completions in zsh
-autoload -U +X bashcompinit && bashcompinit
-
 # Zsh plugins (installed via Homebrew)
 if [ -n "$HOMEBREW_PREFIX" ]; then
     [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
@@ -20,9 +17,6 @@ if [ -n "$HOMEBREW_PREFIX" ]; then
 
     FPATH="$HOMEBREW_PREFIX/share/zsh-completions:$FPATH"
 fi
-
-# Bun zsh completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Deno completions
 fpath=(~/.zsh $fpath)
