@@ -59,7 +59,8 @@ if [ -s "$NVM_DIR/nvm.sh" ]; then
 
     # Load NVM
     \. "$NVM_DIR/nvm.sh"
-    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    # zsh loads this from .zshrc after compinit; here it would run a prompting compinit
+    [ -n "$BASH_VERSION" ] && [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 fi
 
 # Ngrok completions — lazy load on first use
